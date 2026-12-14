@@ -1,0 +1,10 @@
+# Accepted temporarily: fixed in nginx 1.30.7-r0, which the nginx-unprivileged:stable-alpine
+# base image does not ship yet. The affected features are not enabled in our config
+# (plain HTTP on 8080, no HTTP/2, HTTP/3, TLS, mail proxy or resolver).
+# Review when a rebuilt base image is available; Dependabot watches the base image.
+CVE-2026-113425 exp:2027-01-15
+CVE-2026-121810 exp:2027-01-15
+CVE-2026-123007 exp:2027-01-15
+CVE-2026-123633 exp:2027-01-15
+CVE-2026-118899 exp:2027-01-15
+CVE-2026-123634 exp:2027-01-15
