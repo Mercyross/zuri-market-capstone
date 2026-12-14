@@ -97,6 +97,13 @@ jobs:
       instance_id: ${{ steps.out.outputs.instance_id }}
     steps:
       - uses: actions/checkout@v4
+      - name: Check OIDC prerequisites
+        env:
+          ROLE: ${{ vars.AWS_ROLE_ARN }}
+        run: |
+          [ -n "$ROLE" ] || { echo "::error::Repository variable AWS_ROLE_ARN is empty or missing"; exit 1; }
+          [ -n "$ACTIONS_ID_TOKEN_REQUEST_URL" ] || { echo "::error::No OIDC token: this job needs permissions: id-token: write"; exit 1; }
+          echo "Role variable is set and an OIDC token is available"
       - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
