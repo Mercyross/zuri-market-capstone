@@ -51,6 +51,7 @@ jobs:
         with:
           context: ${{ matrix.app }}
           load: true
+          no-cache: true
           push: false
           provenance: false
           build-args: ${{ matrix.build_args }}
