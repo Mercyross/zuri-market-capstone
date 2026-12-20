@@ -42,6 +42,14 @@ resource "aws_instance" "node" {
   }
 
   tags = { Name = "${var.name}-node" }
+
+  # The "latest AL2023" SSM parameter changes whenever AWS publishes a new image.
+  # Without this, Terraform would replace the node, wiping k3s, the cluster state
+  # and the daily health-check history. New images are adopted deliberately by
+  # replacing the node (terraform apply -replace=...), not by drift.
+  lifecycle {
+    ignore_changes = [ami]
+  }
 }
 
 output "instance_id" {
